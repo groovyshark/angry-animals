@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://dnqhpqp4bdiv7"]
+
+[ext_resource type="Texture2D" uid="uid://behhs4gl0ybkh" path="res://assets/scene/colored_castle.png" id="1_jut0o"]
+[ext_resource type="PackedScene" uid="uid://c56a5feww8s4a" path="res://entities/bird/Bird.tscn" id="2_djagn"]
+
+[node name="LevelBase" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("1_jut0o")
+centered = false
+offset = Vector2(0, -300)
+
+[node name="Bird" parent="." instance=ExtResource("2_djagn")]
+position = Vector2(104, 220)
+
+[connection signal="body_entered" from="Bird" to="Bird" method="_on_body_entered"]

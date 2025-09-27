@@ -1,0 +1,58 @@
+[gd_scene load_steps=9 format=3 uid="uid://c56a5feww8s4a"]
+
+[ext_resource type="Script" uid="uid://lep7dod40hjc" path="res://entities/bird/Bird.gd" id="1_lx163"]
+[ext_resource type="Texture2D" uid="uid://crorlva3wbg07" path="res://assets/player/parrot.png" id="2_iqtr1"]
+[ext_resource type="Texture2D" uid="uid://clo0vkkmf8mhs" path="res://assets/items/arrow.png" id="3_iqtr1"]
+[ext_resource type="AudioStream" uid="uid://dovqfdh8lo10p" path="res://assets/audio/kick_wood.ogg" id="4_vx60l"]
+[ext_resource type="AudioStream" uid="uid://b6gbx2111a47l" path="res://assets/audio/stretch2.ogg" id="5_4iems"]
+[ext_resource type="AudioStream" uid="uid://dcpr1t4offmqd" path="res://assets/audio/catapult.ogg" id="6_j36fb"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_vx60l"]
+bounce = 0.2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_chlcp"]
+radius = 26.019224
+
+[node name="Bird" type="RigidBody2D"]
+input_pickable = true
+physics_material_override = SubResource("PhysicsMaterial_vx60l")
+freeze = true
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_lx163")
+
+[node name="BirdSprite" type="Sprite2D" parent="."]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_iqtr1")
+
+[node name="ArrowSprite" type="Sprite2D" parent="."]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_iqtr1")
+offset = Vector2(150, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_chlcp")
+
+[node name="DebugLabel" type="Label" parent="."]
+offset_left = -43.000004
+offset_top = -119.0
+offset_right = 444.0
+offset_bottom = 13.0
+scale = Vector2(0.18367611, 0.18367611)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 96
+text = "asdadsasd"
+
+[node name="KickSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_vx60l")
+
+[node name="StretchSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_4iems")
+
+[node name="LaunchSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_j36fb")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_screen_exited"]
