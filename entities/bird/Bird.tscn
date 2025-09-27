@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://c56a5feww8s4a"]
+[gd_scene load_steps=10 format=3 uid="uid://c56a5feww8s4a"]
 
 [ext_resource type="Script" uid="uid://lep7dod40hjc" path="res://entities/bird/Bird.gd" id="1_lx163"]
 [ext_resource type="Texture2D" uid="uid://crorlva3wbg07" path="res://assets/player/parrot.png" id="2_iqtr1"]
@@ -12,6 +12,10 @@ bounce = 0.2
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_chlcp"]
 radius = 26.019224
+
+[sub_resource type="Curve" id="Curve_vx60l"]
+_data = [Vector2(0.076452605, 0.90487814), 0.0, 0.0, 0, 0, Vector2(0.9082569, 0.27865863), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [node name="Bird" type="RigidBody2D"]
 input_pickable = true
@@ -53,6 +57,12 @@ stream = ExtResource("5_4iems")
 stream = ExtResource("6_j36fb")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[node name="Trajectory" type="Line2D" parent="."]
+width_curve = SubResource("Curve_vx60l")
+default_color = Color(0.15127608, 0.15127608, 0.15127605, 0.5372549)
+texture_mode = 1
+antialiased = true
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_screen_exited"]
