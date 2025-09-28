@@ -60,6 +60,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 #region Class Methods
 
+func _die() -> void:
+	SignalHub.on_bird_died.emit()
+	
+	queue_free()
+
+
 func _start_dragging() -> void:
 	arrow_sprite.show()
 	
@@ -154,7 +160,7 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 
 
 func _on_screen_exited() -> void:
-	pass # Replace with function body.
+	_die()
 
 
 func _on_body_entered(body: Node) -> void:
